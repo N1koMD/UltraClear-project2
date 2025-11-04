@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraClear Laser Treatment – Clear+ Mode</title>
+  <style>
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      color: #111;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      border-left: 4px solid #4a90e2;
+      padding-left: 10px;
+      margin-top: 50px;
+      color: #4a90e2;
+      font-size: 22px;
+    }
+
+    .timeline-horizontal {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 20px;
+      margin-top: 20px;
+      padding-bottom: 15px;
+      scroll-behavior: smooth;
+    }
+
+    .photo-box {
+      flex: 0 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 10px;
+      text-align: center;
+      min-width: 250px;
+      max-width: 280px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .photo-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-box img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .caption {
+      font-size: 14px;
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    /* Optional scrollbar styling */
+    .timeline-horizontal::-webkit-scrollbar {
+      height: 8px;
+    }
+    .timeline-horizontal::-webkit-scrollbar-thumb {
+      background-color: #cfd8dc;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>UltraClear Laser Treatment – Clear+ Mode</h1>
+  <p style="text-align:center; color:#666; font-size:15px;">
+    Comparative photo timeline – From baseline to 7 days post-treatment
+  </p>
+
+  <!-- FRONT FACE -->
+  <h2>Front</h2>
+  <div class="timeline-horizontal">
+    <div class="photo-box"><img src="front1.jpg" alt="Front before treatment"><div class="caption">1. Before treatment</div></div>
+    <div class="photo-box"><img src="front2.jpg" alt="Front immediately post-treatment"><div class="caption">2. Immediately post-treatment</div></div>
+    <div class="photo-box"><img src="front3.jpg" alt="Front 3 days post-treatment"><div class="caption">3. 3 days post-treatment</div></div>
+    <div class="photo-box"><img src="front4.jpg" alt="Front 7 days post-treatment"><div class="caption">4. 7 days post-treatment</div></div>
+    <div class="photo-box"><img src="front5.jpg" alt="Front 7 days post-treatment (final)"><div class="caption">5. 7 days post-treatment (final)</div></div>
+  </div>
+
+  <!-- LEFT SIDE -->
+  <h2>Left Side</h2>
+  <div class="timeline-horizontal">
+    <div class="photo-box"><img src="left1.jpg" alt="Left before treatment"><div class="caption">1. Before treatment</div></div>
+    <div class="photo-box"><img src="left2.jpg" alt="Left immediately post-treatment"><div class="caption">2. Immediately post-treatment</div></div>
+    <div class="photo-box"><img src="left3.jpg" alt="Left 3 days post-treatment"><div class="caption">3. 3 days post-treatment</div></div>
+    <div class="photo-box"><img src="left4.jpg" alt="Left 7 days post-treatment"><div class="caption">4. 7 days post-treatment</div></div>
+    <div class="photo-box"><img src="left5.jpg" alt="Left 7 days post-treatment (final)"><div class="caption">5. 7 days post-treatment (final)</div></div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <h2>Right Side</h2>
+  <div class="timeline-horizontal">
+    <div class="photo-box"><img src="right1.jpg" alt="Right before treatment"><div class="caption">1. Before treatment</div></div>
+    <div class="photo-box"><img src="right2.jpg" alt="Right immediately post-treatment"><div class="caption">2. Immediately post-treatment</div></div>
+    <div class="photo-box"><img src="right3.jpg" alt="Right 3 days post-treatment"><div class="caption">3. 3 days post-treatment</div></div>
+    <div class="photo-box"><img src="right4.jpg" alt="Right 7 days post-treatment"><div class="caption">4. 7 days post-treatment</div></div>
+    <div class="photo-box"><img src="right5.jpg" alt="Right 7 days post-treatment (final)"><div class="caption">5. 7 days post-treatment (final)</div></div>
+  </div>
+
+  <footer>© LaserAway LTD Winnipeg – For internal documentation use only</footer>
+
+  <script>
+    // Simple scroll-based fade animation
+    const boxes = document.querySelectorAll('.photo-box');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+
+    boxes.forEach(b => observer.observe(b));
+  </script>
+</body>
+</html>
